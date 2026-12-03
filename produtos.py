@@ -55,7 +55,7 @@ def listar_produtos(estoque):
     if len(estoque) == 0:
         print("Nenhum produto cadastrado.")
     else:
-        print("Codigo | Nome | Categoria | Preoo | Qtd | Minimo")
+        print("Codigo | Nome | Categoria | Preco | Qtd | Minimo")
         for produto in estoque:
             print(produto[0], "|", produto[1], "|", produto[2], "|", produto[3], "|", produto[4], "|", produto[5])
 
@@ -68,3 +68,19 @@ def buscar_produto(estoque, termo):
         if estoque[i][0] == termo or termo in estoque[i][1]:
             return i
     return -1
+
+def remover_produto(estoque):
+    print("--- REMOVER PRODUTO ---")
+    codigo = input("Cadigo do produto: ")
+    posicao = buscar_produto(estoque, codigo)
+
+    if posicao == -1:
+        print("Produto nao encontrado!")
+    else:
+        print("Produto:", estoque[posicao][1])
+        resposta = input("Tem certeza que deseja remover? (s/n): ")
+        if resposta == "s":
+            del estoque[posicao]
+            print("Produto removido!")
+        else:
+            print("Remocao cancelada.")
