@@ -34,3 +34,24 @@ def registrar_saida(estoque):
             return
 
     print("Produto nao encontrado!")
+
+def relatorio_estoque_baixo(estoque):
+    print("--- RELATORIO DE ESTOQUE ---")
+    total_itens = 0
+    valor_total = 0
+    baixos = 0
+
+    print("Produtos com estoque baixo:")
+    for produto in estoque:
+        total_itens += produto[QTD]
+        valor_total += produto[PRECO] * produto[QTD]
+
+        if produto[QTD] <= produto[MINIMO]:
+            print(produto[COD], "|", produto[NOME], "| Qtd:", produto[QTD], "| Minimo:", produto[MINIMO])
+            baixos += 1
+
+    if baixos == 0:
+        print("Nenhum.")
+
+    print("Total de unidades:", total_itens)
+    print(f"Valor total em estoque: R$ {valor_total:.2f}")
