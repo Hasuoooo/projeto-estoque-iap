@@ -23,14 +23,15 @@ while True:
     # Partes que irão precisar: cadastrar, registrar, remover, relatório
     opcao = int(input("Digite a seção que você deseja acessar: "))
     codigo = 7145
-    if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
-        acesso = int(input("Digite o código de acesso: "))
-        if acesso == 7145:
-            print("Acesso liberado.")
-        else:
-            print("Acesso negado.")
-    identificador = 0
-    if opcao == 0:
-        break
+    def verificacao(senha):
+        if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+            acesso = int(input("Digite o código de acesso: "))
+            if acesso == 7145:
+                print("Acesso liberado.")
+            else:
+                print("Acesso negado.")
+        identificador = 0
+        if opcao == 0:
+            break
 with open("estoque.csv", "a", newline=""):
     escritor = csv.writer
