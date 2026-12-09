@@ -1,32 +1,36 @@
-print("====== PyPaper ======")
-print("Bem-vindo ao Pypaper!")
-print("O que você deseja acessar?")
-print("Digite o número equivalente ao o que você deseja acessar.")
-print("1 - Cadastrar produtos" 
-      "2 - Listar produtos" 
-      "3 - Buscar produtos" 
-      "4 - Registrar entrada"
-      "5 - Registrar saída"
-      "6 - Remover produto"
-      "7 - Relatório de estoque"
-      "0 - Sair")
-opcao = int(input("Escolha uma opção: "))
-identificador = 0
+import produtos
+import csv
+estoque = [
+    ["001", "Lápis", "material_escolar", 2.50, 20, 5],
+    ["002", "Caderno", "material_escolar", 2.50, 20, 5],
+]
 
-cliente = 1234
-proprietario = 5678
 
-senha = int(input("digite sua senha: "))
-
-if senha == 1234:
-    print("Você é cliente")
-    identificador = 1
-else:
-    print("Voce é proprietario")
-    identificador = 2
-
-if opcao == 1:
-    if identificador != 2:
-        print("Você não tem autorização para entrar.")
-    else:
-        print("Acesso garantido.")
+while True:
+    print("====== PyPaper ======")
+    print("Bem-vindo ao Pypaper!")
+    print("O que você deseja acessar?")
+    print("Digite o número equivalente ao o que você deseja acessar.")
+    print("1 - Cadastrar produtos")
+    print("2 - Listar produtos") 
+    print("3 - Buscar produtos") 
+    print("4 - Registrar entrada")
+    print("5 - Registrar saída")
+    print("6 - Remover produto")
+    print("7 - Relatório de estoque")
+    print("0 - Sair")
+    # Codigo de verificação de autorizado ou cliente
+    # Partes que irão precisar: cadastrar, registrar, remover, relatório
+    opcao = int(input("Digite a seção que você deseja acessar: "))
+    codigo = 7145
+    if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+        acesso = int(input("Digite o código de acesso: "))
+        if acesso == 7145:
+            print("Acesso liberado.")
+        else:
+            print("Acesso negado.")
+    identificador = 0
+    if opcao == 0:
+        break
+with open("estoque.csv", "a", newline=""):
+    escritor = csv.writer
