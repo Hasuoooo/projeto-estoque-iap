@@ -1,5 +1,7 @@
 from produtos import COD, NOME, PRECO, QTD, MINIMO
 
+categorias=["material_escolar","escritorio","papeis","informatica","canetas"]
+
 def registrar_entrada(estoque):
     print("--- ENTRADA DE MERCADORIA ---")
     codigo = input("Codigo: ")
