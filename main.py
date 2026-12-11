@@ -1,12 +1,13 @@
 import produtos
-import csv
-estoque = [
-    ["001", "Lápis", "material_escolar", 2.50, 20, 5],
-    ["002", "Caderno", "material_escolar", 2.50, 20, 5],
-]
+import arquivo_csv
+import os
 
-
-while True:
+if os.path.exists("estoque.csv"):
+    estoque = arquivo_csv.carregar_estoque("estoque.csv")
+else:
+    estoque = []
+produtos.cadastrar_produto(estoque)
+def selecao_menu(opcao):
     print("====== PyPaper ======")
     print("Bem-vindo ao Pypaper!")
     print("O que você deseja acessar?")
@@ -31,7 +32,4 @@ while True:
             else:
                 print("Acesso negado.")
         identificador = 0
-        if opcao == 0:
-            break
-with open("estoque.csv", "a", newline=""):
-    escritor = csv.writer
+print(estoque)
