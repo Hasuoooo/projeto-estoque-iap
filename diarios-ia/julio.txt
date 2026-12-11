@@ -1460,5 +1460,3 @@ Mas essa alternativa depende do diretório de onde você executa o programa.
 **Minha sugestão:** utilize `pathlib`.
 
 E uma coisa interessante: você não precisa converter `CAMINHO_CSV` para string. O `open()` do Python aceita objetos `Path` normalmente, então suas funções de `arquivo_csv.py` continuam funcionando sem alterações.
-
-

@@ -2,12 +2,14 @@ import produtos
 import movimentacoes
 import arquivo_csv
 import os
+
 PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
 CAMINHO_CSV = os.path.join(PASTA_PROJETO, "estoque.csv")
 if os.path.exists(CAMINHO_CSV):
     estoque = arquivo_csv.carregar_estoque(CAMINHO_CSV)
 else:
     estoque = []
+
 def exibir_menu():
     print("====== PyPaper ======")
     print("Bem-vindo ao Pypaper!")
