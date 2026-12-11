@@ -2,9 +2,10 @@ import produtos
 import movimentacoes
 import arquivo_csv
 import os
-
-if os.path.exists("estoque.csv"):
-    estoque = arquivo_csv.carregar_estoque("estoque.csv")
+PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
+CAMINHO_CSV = os.path.join(PASTA_PROJETO, "estoque.csv")
+if os.path.exists(CAMINHO_CSV):
+    estoque = arquivo_csv.carregar_estoque(CAMINHO_CSV)
 else:
     estoque = []
 def exibir_menu():
@@ -26,6 +27,10 @@ def exibir_menu():
     codigo = 7145
     if opcao in [1, 4, 5, 6, 7]:
         senha = int(input("Digite a senha de acesso: "))
+    elif opcao == 0:
+        print("Sistema encerrado.")
+        senha = 0000
+        identificador = 0
     else:
         senha = 0000
     verificacao(senha, opcao)
@@ -45,14 +50,29 @@ def main(opcao, identificador):
     if identificador == 1:
         if opcao == 1:
             produtos.cadastrar_produto(estoque)
+            continuar = str(input("Deseja voltar ao menu? (S/N): "))
+            if continuar == "S":
+                exibir_menu()
         if opcao == 4:
             movimentacoes.registrar_entrada(estoque)
+            continuar = str(input("Deseja voltar ao menu? (S/N): "))
+            if continuar == "S":
+                exibir_menu()
         if opcao == 5:
             movimentacoes.registrar_saida(estoque)
+            continuar = str(input("Deseja voltar ao menu? (S/N): "))
+            if continuar == "S":
+                exibir_menu()
         if opcao == 6:
              produtos.remover_produto(estoque)
+             continuar = str(input("Deseja voltar ao menu? (S/N): "))
+             if continuar == "S":
+                    exibir_menu()
         if opcao == 7:
             movimentacoes.relatorio_estoque_baixo(estoque)
+            continuar = str(input("Deseja voltar ao menu? (S/N): "))
+            if continuar == "S":
+                exibir_menu()
     else:
         if opcao == 2:
             produtos.listar_produtos(estoque)
@@ -61,9 +81,14 @@ def main(opcao, identificador):
             posicao = produtos.buscar_produto(estoque, pesquisa)
             if posicao == -1:
                 print("Produto não encontrado!")
+                continuar = str(input("Deseja voltar ao menu? (S/N): "))
+                if continuar == "S":
+                    exibir_menu()
             else:
                 print("Produto encontrado!")
                 print(estoque[posicao])
-        
+                continuar = str(input("Deseja voltar ao menu? (S/N): "))
+                if continuar == "S":
+                    exibir_menu()
 exibir_menu()
-arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+arquivo_csv.salvar_estoque(estoque, CAMINHO_CSV)
