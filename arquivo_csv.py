@@ -1,4 +1,5 @@
 import csv
+
 def salvar_estoque(estoque, caminho_arquivo):
     with open(caminho_arquivo, "w", newline="") as arq:
         escritor = csv.writer(arq)
