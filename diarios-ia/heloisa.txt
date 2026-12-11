@@ -1,0 +1,16 @@
+Resumo do que pesquisei na IA
+
+Organização dos dados: Perguntei como representar cada produto com código
+, nome, categoria, preço, quantidade e mínimo em uma lista; a IA 
+sugeriu usar uma lista de listas (estoque) com índices de 0 a 5 e 
+constantes (COD, NOME, etc.) para facilitar.
+
+Validações no cadastro: Pesquisei como bloquear código repetido e 
+obrigar a escolher uma categoria válida usando laços while (com for 
+para checar o código e not in categorias para a categoria), além de 
+converter preço com float() e quantidades com int().
+
+Listar, buscar e remover: Tirei dúvidas sobre como checar lista 
+vazia com len(estoque) == 0, fazer buscar_produto retornar o índice
+ ou -1 com range(len(estoque)), e confirmar antes de apagar o item 
+ com del estoque[posicao].
