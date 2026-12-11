@@ -12,7 +12,6 @@ MINIMO = 5
 categorias=["material_escolar","escritorio","papeis","informatica","canetas"]
 
 
-
 def cadastrar_produto(estoque):
     print("--- CADASTRAR PRODUTO ---")
 
@@ -50,7 +49,6 @@ def cadastrar_produto(estoque):
 
 
 
-
 def listar_produtos(estoque):
 
     print("--- ESTOQUE ---")
@@ -64,14 +62,12 @@ def listar_produtos(estoque):
 
 
 
-
 def buscar_produto(estoque, termo):
     # devolve a posicao do produto na lista ou -1 se nao achar
     for i in range(len(estoque)):
         if estoque[i][0] == termo or termo in estoque[i][1]:
             return i
     return -1
-
 
 
 
