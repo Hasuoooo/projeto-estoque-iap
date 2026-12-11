@@ -76,6 +76,9 @@ def main(opcao, identificador):
     else:
         if opcao == 2:
             produtos.listar_produtos(estoque)
+            continuar = str(input("Deseja voltar ao menu? (S/N): "))
+            if continuar == "S": 
+                exibir_menu()
         if opcao == 3:
             pesquisa = str(input("Qual produto você deseja procurar: "))
             posicao = produtos.buscar_produto(estoque, pesquisa)

@@ -1,0 +1,1464 @@
+Diário de IA -
+
+-Enviei o documento em word do projeto-
+Eu sou Julio Victor, por onde eu começo na minha parte?
+
+Júlio, analisando o documento do projeto PyPaper, sua responsabilidade é desenvolver a parte que faz o sistema funcionar como um todo: o menu principal, o fluxo de execução e o salvamento dos dados em CSV.
+
+Você ficou com duas partes: main.py e arquivo_csv.py.
+
+Vou te orientar na ordem em que eu começaria, para você não se perder.
+1. Entenda exatamente o que você precisa fazer
+Sua responsabilidade
+Júlio Victor
+
+Arquivo main.py
+- Exibir o menu principal.
+- Receber e validar a opção do usuário.
+- Chamar as funções da Heloísa e do Ícaro.
+- Manter o programa funcionando até o usuário sair.
+
+
+Arquivo arquivo_csv.py
+- Carregar os produtos do CSV.
+- Transformar os dados em uma matriz.
+- Salvar as alterações no arquivo.
+
+
+Essas são as responsabilidades definidas no documento. pf-estoque-papelaria.docx
+
+2. Por onde começar: estrutura do projeto
+Primeiro, crie uma pasta para o projeto com esta organização:
+PyPaper/
+│
+├── main.py
+├── arquivo_csv.py
+├── produtos.py
+├── movimentacoes.py
+│
+└── estoque.csv
+
+
+Os arquivos produtos.py e movimentacoes.py serão desenvolvidos pelos seus colegas.
+3. Comece pelo arquivo_csv.py
+Eu recomendo começar pelo salvamento, porque ele é uma das partes fundamentais do sistema.
+
+Você terá duas funções principais:
+Função	Responsabilidade
+carregar_estoque()	Ler os produtos do CSV.
+salvar_estoque()	Gravar os produtos no CSV.
+
+O projeto utilizará a biblioteca csv do Python.
+
+Exemplo inicial:
+import csvdef carregar_estoque(caminho_arquivo):    estoque = []    try:        with open(caminho_arquivo, "r") as arquivo:            leitor = csv.reader(arquivo)            for linha in leitor:                estoque.append(linha)    except FileNotFoundError:        return []    return estoque
+
+
+
+Esse código já começa a implementar a leitura dos dados. Depois precisaremos converter preço, quantidade e estoque mínimo para os tipos numéricos corretos.
+4. Depois, desenvolva o main.py
+Aqui ficará o menu que o usuário verá ao abrir o programa.
+
+Uma primeira versão pode ser:
+def exibir_menu():    print("\n===== PyPaper =====")    print("1 - Cadastrar produto")    print("2 - Listar produtos")    print("3 - Buscar produto")    print("4 - Registrar entrada")    print("5 - Registrar saída")    print("6 - Remover produto")    print("7 - Relatório de estoque")    print("0 - Sair")    opcao = input("Escolha uma opção: ")    return opcao
+
+
+
+Depois você criará a função main(), que utilizará um while para manter o programa funcionando.
+5. O que você precisa estudar para conseguir fazer sua parte?
+Minha recomendação é seguir esta ordem:
+1. Funções (def)
+   
+   Aprender a criar funções, receber parâmetros e retornar valores.
+2. Laços while e condicionais if/elif/else
+   
+   Para controlar o menu e as opções.
+3. Listas e matrizes
+   
+   Para armazenar os produtos carregados do CSV.
+4. Manipulação de arquivos
+   
+   Aprender open(), with, leitura e escrita.
+5. Biblioteca CSV
+   
+   Aprender csv.reader() e csv.writer().
+6. Importação de módulos
+   
+   Aprender a importar as funções dos arquivos dos seus colegas.
+
+6. Minha sugestão para você
+Não tente fazer tudo de uma vez. Vamos construir sua parte por etapas, entendendo o que cada linha faz.
+
+Eu começaria com este pequeno objetivo:
+Primeira etapa
+Conseguir criar um menu que:
+1. Apresente todas as opções.
+2. Receba a escolha do usuário.
+3. Identifique se a opção é válida.
+4. Continue aparecendo até o usuário escolher sair.
+Depois passamos para o CSV e, por último, conectamos tudo ao código dos seus colegas.
+
+Uma coisa importante: como vocês estão trabalhando em equipe, precisamos combinar com Heloísa e Ícaro os nomes das funções e a estrutura da matriz de produtos antes de integrar os arquivos.
+
+Minha proposta é começarmos construindo o main.py juntos, linha por linha, sem simplesmente entregar o código pronto. Assim você consegue explicar sua parte na apresentação do projeto.
+
+
+
+- eu preciso usar import da função dos meus outros colegas tambem para fazer o main.py funcionar, certo?
+
+Exatamente, Júlio! Você entendeu corretamente. KKKKK
+
+O main.py será o arquivo central do projeto. Ele precisa importar as funções dos seus colegas para conseguir executar as funcionalidades do sistema.
+
+Por exemplo:
+1. Importando as funções
+No início do seu main.py, você poderá colocar:
+import arquivo_csvimport produtosimport movimentacoes
+
+
+
+Assim, você consegue acessar as funções de cada arquivo.
+2. Como chamar essas funções?
+Imagine que a Heloísa criou a função:
+def cadastrar_produto(estoque):    # Código do cadastro
+
+
+
+No seu main.py, você poderá chamar:
+produtos.cadastrar_produto(estoque)
+
+
+
+E se o Ícaro criou:
+def registrar_entrada(estoque):    # Código da movimentação
+
+
+
+Você chama assim:
+movimentacoes.registrar_entrada(estoque)
+
+
+
+3. Como ficará a organização do main.py?
+main.py
+
+Controla o funcionamento do sistema
+
+produtos.py
+
+Heloísa
+
+Cadastro, busca, listagem e remoção
+
+
+movimentacoes.py
+
+Ícaro
+
+Entradas, saídas e relatórios
+
+
+arquivo_csv.py
+
+Você
+
+Carregamento e salvamento do estoque
+
+
+
+
+4. Uma observação importante
+Para isso funcionar:
+- Todos os arquivos precisam estar na mesma pasta (nesse modelo).
+- Os nomes das funções precisam ser exatamente iguais aos utilizados nos imports e nas chamadas.
+- A estrutura da matriz estoque precisa ser a mesma para todos.
+Minha recomendação: antes de começar a integrar tudo, combine com seus colegas os nomes das funções e a ordem das informações de cada produto na matriz.
+
+Assim vocês evitam muitos erros na hora de juntar o projeto!
+
+
+- #codigo, nome, categoria, preco, quantidade, estoque_minimo
+#0 1 2 3 4 5
+
+# Posicao de cada dado dentro do vetor do produto
+COD = 0
+NOME = 1
+CATEGORIA = 2
+PRECO = 3
+QTD = 4
+MINIMO = 5
+
+categorias=["material_escolar","escritorio","papeis","informatica","canetas"]
+
+#funcoes
+
+def cadastrar_produto(estoque):
+    print("--- CADASTRAR PRODUTO ---")
+
+#em qnt ja tiver no estoque
+    codigo = input("Codigo: ")
+    repetido = True
+    while repetido == True:
+        repetido = False
+        for produto in estoque:
+            if produto[0] == codigo:
+                repetido = True
+        if repetido == True:
+            print("Codigo ja cadastrado!")
+            codigo = input("Codigo: ")
+
+    nome = input("Nome: ")
+
+#repete enquanto nao for uma das categorias da lista
+
+    print("Categorias:", categorias)
+    categoria = input("Categoria: ")
+    while categoria not in categorias:
+        print("Categoria invalida!")
+        categoria = input("Categoria: ")
+
+    preco = float(input("Preco: "))
+    quantidade = int(input("Quantidade inicial: "))
+    minimo = int(input("Estoque minimo: "))
+
+    produto = [codigo, nome, categoria, preco, quantidade, minimo]
+    estoque.append(produto)
+    print("Produto cadastrado!")
+
+#listar produtos
+
+def listar_produtos(estoque):
+
+    print("--- ESTOQUE ---")
+
+    if len(estoque) == 0:
+        print("Nenhum produto cadastrado.")
+    else:
+        print("Codigo | Nome | Categoria | Preco | Qtd | Minimo")
+        for produto in estoque:
+            print(produto[0], "|", produto[1], "|", produto[2], "|", produto[3], "|", produto[4], "|", produto[5])
+
+
+#buscar produtos
+
+def buscar_produto(estoque, termo):
+    # devolve a posicao do produto na lista, ou -1 se nao achar
+    for i in range(len(estoque)):
+        if estoque[i][0] == termo or termo in estoque[i][1]:
+            return i
+    return -1
+
+def remover_produto(estoque):
+    print("--- REMOVER PRODUTO ---")
+    codigo = input("Cadigo do produto: ")
+    posicao = buscar_produto(estoque, codigo)
+
+    if posicao == -1:
+        print("Produto nao encontrado!")
+    else:
+        print("Produto:", estoque[posicao][1])
+        resposta = input("Tem certeza que deseja remover? (s/n): ")
+        if resposta == "s":
+            del estoque[posicao]
+            print("Produto removido!")
+        else:
+            print("Remocao cancelada.")
+
+
+Essa é a parte de produtos.py, me explique o que esse codigo faz e como eu vou usar ele no meu main.py.
+
+
+- Perfeito, Júlio! Agora temos o código real da Heloísa, então podemos entender como sua parte vai se conectar à dela.
+
+A primeira coisa que você precisa entender é: o main.py não precisa saber como cadastrar, buscar ou remover produtos. Ele só precisa saber qual função chamar e quando chamá-la.
+
+Isso é justamente a vantagem de dividir o projeto em módulos.
+
+Vamos por partes.
+1. Entendendo o código da Heloísa
+Antes de pensar no main.py, precisamos entender o que cada função faz.
+A. As posições do produto
+COD = 0NOME = 1CATEGORIA = 2PRECO = 3QTD = 4MINIMO = 5
+
+
+
+Essas variáveis representam as posições de cada informação dentro de uma lista.
+
+Imagine que alguém cadastrou um lápis:
+produto = ["001", "Lapis", "material_escolar", 2.50, 20, 5]
+
+
+
+A estrutura fica assim:
+Posição	Constante	Informação
+0	COD	001
+1	NOME	Lápis
+2	CATEGORIA	material_escolar
+3	PRECO	2.50
+4	QTD	20
+5	MINIMO	5
+
+Isso é importante porque todos os integrantes precisam trabalhar com essa mesma organização.
+B. Lista de categorias
+categorias = [    "material_escolar",    "escritorio",    "papeis",    "informatica",    "canetas"]
+
+
+
+É uma lista de categorias permitidas.
+
+Quando alguém cadastra um produto, o programa verifica se a categoria digitada está nessa lista.
+C. Função cadastrar_produto(estoque)
+Essa função cadastra um novo produto.
+
+O funcionamento é:
+1. Solicita o código.
+2. Verifica se o código já existe.
+3. Solicita o nome.
+4. Solicita a categoria e verifica se é válida.
+5. Solicita preço, quantidade e estoque mínimo.
+6. Cria uma lista com as informações.
+7. Adiciona essa lista à matriz estoque.
+O detalhe mais importante é:
+estoque.append(produto)
+
+
+
+Isso adiciona o produto à matriz principal do estoque.
+D. Função listar_produtos(estoque)
+Mostra todos os produtos cadastrados.
+
+Ela utiliza:
+for produto in estoque:
+
+
+
+Para percorrer cada produto e exibir suas informações.
+
+Se não houver nenhum produto, mostra uma mensagem informando que o estoque está vazio.
+E. Função buscar_produto(estoque, termo)
+Essa função procura um produto pelo código ou por parte do nome.
+
+Ela retorna um número:
+- 0, 1, 2...: posição do produto encontrado.
+- -1: produto não encontrado.
+Por exemplo:
+posicao = buscar_produto(estoque, "001")
+
+
+
+Se o produto estiver na primeira posição da matriz, o retorno será 0.
+
+Atenção: essa função não imprime o produto. Ela apenas retorna sua posição.
+F. Função remover_produto(estoque)
+Essa função:
+1. Solicita o código do produto.
+2. Utiliza buscar_produto() para localizar o item.
+3. Pergunta se o usuário realmente deseja removê-lo.
+4. Se a resposta for "s", exclui o produto.
+A exclusão acontece aqui:
+del estoque[posicao]
+
+
+
+
+2. Como você vai utilizar essas funções no main.py?
+Agora vem a parte mais importante do seu trabalho.
+
+Primeiro, você precisa importar o módulo:
+import produtos
+
+
+
+Isso permite acessar as funções que estão dentro do arquivo produtos.py.
+
+Por exemplo:
+produtos.cadastrar_produto(estoque)
+
+
+
+Veja como funciona:
+- produtos: identifica o arquivo.
+- cadastrar_produto: identifica a função.
+- estoque: fornece a matriz que será manipulada.
+Você não precisa copiar o código da Heloísa para o seu arquivo!
+3. Como ficará a conexão com o menu?
+Imagine que o usuário escolha a opção 1 para cadastrar um produto.
+
+Seu main.py terá algo parecido com isto:
+import produtosestoque = []opcao = input("Escolha uma opcao: ")if opcao == "1":    produtos.cadastrar_produto(estoque)elif opcao == "2":    produtos.listar_produtos(estoque)elif opcao == "6":    produtos.remover_produto(estoque)
+
+
+
+Perceba que você está simplesmente chamando as funções da Heloísa.
+
+E tem uma coisa muito importante: todas recebem a mesma variável estoque.
+
+Assim, quando a Heloísa cadastra um produto, ele fica disponível para a listagem e para as outras funcionalidades.
+4. Como eu organizaria seu main.py
+Considerando as funções da Heloísa e a divisão do projeto, seu arquivo ficará mais ou menos assim:
+import arquivo_csvimport produtosimport movimentacoesdef exibir_menu():    print("\n===== PyPaper =====")    print("1 - Cadastrar produto")    print("2 - Listar produtos")    print("3 - Buscar produto")    print("4 - Registrar entrada")    print("5 - Registrar saída")    print("6 - Remover produto")    print("7 - Relatório de estoque")    print("0 - Sair")    opcao = input("Escolha uma opcao: ")    return opcaodef main():    estoque = arquivo_csv.carregar_estoque("estoque.csv")    while True:        opcao = exibir_menu()        if opcao == "1":            produtos.cadastrar_produto(estoque)        elif opcao == "2":            produtos.listar_produtos(estoque)        elif opcao == "3":            termo = input("Digite o codigo ou nome: ")            posicao = produtos.buscar_produto(estoque, termo)
+
+
+
+Importante
+ Esse é um esqueleto de integração. Ele pressupõe que os arquivos dos seus colegas terão exatamente esses nomes de funções e parâmetros. Também pressupõe que as funções de CSV já estejam implementadas.
+5. Três conceitos que você precisa dominar
+Quero destacar três coisas que serão fundamentais na sua apresentação.
+
+1. Importação
+import produtos
+
+
+
+Permite utilizar funções que foram criadas em outro arquivo Python.
+
+2. Parâmetros
+produtos.cadastrar_produto(estoque)
+
+
+
+Você está passando a matriz estoque para a função trabalhar com ela.
+
+3. Laço de repetição
+while True:
+
+
+
+Mantém o menu funcionando até que o usuário escolha sair e o programa execute break.
+
+6. Quero testar se você entendeu
+Antes de avançarmos, responda estas três perguntinhas. Não precisa ter medo de errar!
+
+
+- me ajude a fazer o estoque
+
+
+Bora, Júlio! Vamos construir o estoque do PyPaper juntos. Quero que você entenda como os dados serão armazenados, porque essa é a base do seu main.py, do CSV e das funções dos seus colegas.
+
+Primeiro, precisamos entender uma coisa: o estoque será uma matriz (lista de listas).
+1. Como vamos organizar o estoque?
+Cada produto será uma lista com seis informações:
+produto = ["001", "Lapis", "material_escolar", 2.50, 20, 5]
+
+
+
+E o estoque será uma lista contendo vários produtos:
+estoque = [    ["001", "Lapis", "material_escolar", 2.50, 20, 5],    ["002", "Caderno", "material_escolar", 15.00, 10, 3],    ["003", "Caneta", "canetas", 2.00, 30, 10]]
+
+
+
+Visualmente:
+Matriz estoque
+Índice	Produto
+0	001 | Lápis | material_escolar | 2,50 | 20 | 5
+1	002 | Caderno | material_escolar | 15,00 | 10 | 3
+2	003 | Caneta | canetas | 2,00 | 30 | 10
+
+Índice de cada produto na matriz. Dentro de cada produto, as posições 0 a 5 representam seus atributos.
+2. Criando o estoque no Python
+No seu main.py, inicialmente teremos:
+estoque = []
+
+
+
+Isso cria uma lista vazia.
+
+Quando o programa iniciar, vamos carregar os produtos que já estavam salvos no CSV:
+estoque = arquivo_csv.carregar_estoque("estoque.csv")
+
+
+
+Assim, o estoque começa vazio apenas se não houver produtos cadastrados anteriormente.
+3. Como o estoque será compartilhado?
+Essa é uma das partes mais importantes da integração.
+
+Imagine:
+estoque = []produtos.cadastrar_produto(estoque)produtos.listar_produtos(estoque)
+
+
+
+O que acontece?
+1. Criamos uma lista vazia.
+2. A função da Heloísa recebe essa lista.
+3. Ela adiciona um produto usando append().
+4. A função de listagem recebe a mesma lista.
+5. Ela consegue mostrar o produto cadastrado.
+Não precisamos retornar uma nova matriz porque a lista original é modificada diretamente.
+4. Vamos fazer seu primeiro exercício
+Antes de partirmos para o CSV, quero que você pratique a criação e manipulação do estoque.
+
+Crie um arquivo chamado teste_estoque.py e tente fazer o seguinte:
+1. Criar uma lista vazia chamada estoque.
+2. Criar um produto chamado produto1, com as informações de um lápis.
+3. Adicionar esse produto ao estoque usando append().
+4. Exibir o estoque usando print().
+A estrutura do produto deve seguir esta ordem:
+[codigo, nome, categoria, preco, quantidade, estoque_minimo]
+
+
+
+Seu espaço de código
+
+Escreva sua tentativa aqui. Não precisa acertar de primeira!
+estoque = []
+
+produto1 = []
+
+# Adicione o produto ao estoque
+
+# Exiba o estoque
+ Copiar código Ver dica 
+Enviar minha tentativa para correção
+Depois disso, vamos construir o arquivo_csv.py, que é a sua responsabilidade de verdade: fazer o estoque ser carregado e salvo para que os produtos não desapareçam quando o programa for fechado.
+
+Eu quero entender melhor ainda essa parte do CSV, pois, vai ter uma função de cadastrar produto, listar produto, buscar e remover produto. Eu quero saber como que iremos realizar a interação entre o CSV e cada função dessa, no caso, salvando cada cadastro e remoção de produto, sem perder ao fechar o sistema. Isso nao faria necessario o uso de "a" no CSV?
+
+
+Sua dúvida faz muito sentido! E você está pensando corretamente: **o cadastro e a remoção precisam ser registrados no CSV para que as alterações continuem existindo depois que o programa for fechado.**
+
+Mas existe um detalhe importante: **não precisamos usar&#x20;**`"a"`**&#x20;para isso.** Vou explicar usando exatamente a estrutura do PyPaper.
+
+## **1. Primeiro, entenda que temos duas coisas diferentes**
+
+No nosso sistema, teremos:
+
+- `estoque`: uma lista que fica na memória RAM enquanto o programa está aberto.
+- `estoque.csv`: um arquivo no computador que guarda os dados permanentemente.
+
+Imagine que o CSV tenha estes produtos:
+
+```
+001,Lapis,material_escolar,2.5,20,5
+002,Caderno,material_escolar,15.0,10,3
+```
+
+Quando iniciamos o programa, carregamos esses dados para a lista `estoque`.
+
+```
+estoque = arquivo_csv.carregar_estoque("estoque.csv")
+```
+
+A partir daí, as funções de cadastro, remoção, busca e listagem trabalham com a lista `estoque`, não diretamente com o CSV.
+
+## **2. Como funciona cada operação?**
+
+Vamos imaginar o que acontece em cada função.
+
+**1. Cadastrar produto**
+
+Altera o estoque
+
+A função `cadastrar_produto(estoque)` recebe os dados e adiciona o produto à lista:
+
+```
+estoque.append(produto)
+```
+
+Depois, salvamos a lista atualizada no CSV.
+
+**2. Listar produtos**
+
+Não altera o estoque
+
+A função `listar_produtos(estoque)` apenas lê os produtos que já estão na lista e mostra na tela.
+
+Não precisa salvar novamente, pois nada foi alterado.
+
+**3. Buscar produto**
+
+Não altera o estoque
+
+A função `buscar_produto(estoque, termo)` procura um produto na lista e retorna sua posição.
+
+Também não precisa salvar.
+
+**4. Remover produto**
+
+Altera o estoque
+
+A função `remover_produto(estoque)` encontra o produto e, caso o usuário confirme, executa:
+
+```
+del estoque[posicao]
+```
+
+Depois, salvamos a lista atualizada no CSV.
+
+Perceba o padrão: as funções modificam a lista e, depois das modificações, o programa salva o estado atualizado.
+
+## **3. Então por que usamos&#x20;**`"w"`**&#x20;em vez de&#x20;**`"a"`**?**
+
+Essa é a parte mais importante.
+
+Imagine que o CSV tenha dois produtos:
+
+```
+001,Lapis
+002,Caderno
+```
+
+Você cadastra uma borracha. A lista em memória passa a ter:
+
+```
+estoque = [    ["001", "Lapis"],    ["002", "Caderno"],    ["003", "Borracha"]]
+```
+
+Quando salvamos usando `"w"`, o Python apaga o conteúdo antigo do arquivo e escreve a lista inteira novamente:
+
+```
+001,Lapis
+002,Caderno
+003,Borracha
+```
+
+Isso não significa perder os dados antigos! Significa substituir o conteúdo do arquivo pela versão atualizada do estoque.
+
+Agora imagine que você use `"a"` e escreva a lista inteira novamente. O resultado seria:
+
+```
+001,Lapis
+002,Caderno
+001,Lapis
+002,Caderno
+003,Borracha
+```
+
+Os produtos antigos seriam duplicados!
+
+E na remoção, o problema seria ainda mais evidente: o produto removido continuaria no arquivo antigo, porque o modo `"a"` só acrescenta informações, não apaga as anteriores.
+
+## **4. Como ficará a interação entre os arquivos?**
+
+A estrutura será mais ou menos assim:
+
+**main.py**
+
+Controla o funcionamento do sistema
+
+**estoque (lista em memória)**
+
+Compartilhada entre as funções
+
+**produtos.py**
+
+Cadastrar, listar, buscar e remover
+
+**movimentacoes.py**
+
+Entradas e saídas
+
+**arquivo_csv.py**
+
+Carrega e salva os dados
+
+**estoque.csv**
+
+Armazenamento permanente dos produtos
+
+Na prática, o `main.py` fará o controle:
+
+```
+# Ao iniciar o programaestoque = arquivo_csv.carregar_estoque("estoque.csv")# Quando cadastrarprodutos.cadastrar_produto(estoque)arquivo_csv.salvar_estoque(estoque, "estoque.csv")# Quando removerprodutos.remover_produto(estoque)arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+```
+
+Na listagem e na busca, não precisamos chamar `salvar_estoque()`.
+
+E quando o usuário escolher sair, salvamos novamente por segurança.
+
+## **5. Como ficará o arquivo&#x20;**`arquivo_csv.py`**?**
+
+Ele terá duas responsabilidades:
+
+```
+import csvdef carregar_estoque(caminho_arquivo):    estoque = []    try:        with open(caminho_arquivo, "r", newline="") as arquivo:            leitor = csv.reader(arquivo)            for linha in leitor:                linha[3] = float(linha[3])                linha[4] = int(linha[4])                linha[5] = int(linha[5])                estoque.append(linha)    except FileNotFoundError:        return []    return estoquedef salvar_estoque(estoque, caminho_arquivo):    with open(caminho_arquivo, "w", newline="") as arquivo:        escritor = csv.writer(arquivo)        escritor.writerows(estoque)
+```
+
+Observe que usamos:
+
+- `"r"` para ler o CSV quando o programa inicia.
+- `"w"` para reescrever o CSV com os dados atualizados.
+- `writerows(estoque)` para escrever todos os produtos, uma linha para cada produto.
+
+## **6. Quero verificar se você entendeu**
+
+Uma situação para testar seu raciocínio:
+
+Imagine que o CSV tenha 3 produtos. Você abre o sistema, remove um produto e depois fecha o programa.
+
+**O que deve acontecer com o CSV?**
+
+O programa acrescenta os dois produtos restantes ao final do CSV, usando `"a"`.
+
+O programa reescreve o CSV com os dois produtos restantes, usando `"w"`.
+
+O programa não precisa modificar o CSV, porque a remoção aconteceu apenas na memória.
+
+Conferir resposta
+
+**A ideia central do PyPaper:** o CSV não precisa acompanhar cada pequena operação individualmente. O programa mantém o estoque atualizado na memória e grava essa versão no arquivo sempre que houver alterações. Assim, cadastro, remoção e movimentações ficam permanentes mesmo depois de fechar o sistema.
+
+
+
+
+- No meu main.py eu declarei a variavel estoque no inicio da pagina, e quando eu chamo a função de cadastrar produto, ela dá append na variavel estoque, normal. Mas ao rodar o codigo novamente, o estoque reseta, pois a variavel, toda vez que roda o codigo, ela reseta e volta a como estava antes, tudo bem. Mas ai, pra salvar a matriz depois que o cadastrar_produto dá o append no estoque, eu preciso já salvar isso em um arquivo_csv ou não?
+Exatamente, Júlio! Você chegou justamente na questão central da sua parte do projeto: persistência de dados.
+
+Sim, você precisa salvar a matriz em um arquivo CSV para que os produtos continuem existindo mesmo depois que o programa for fechado.
+
+Mas tem um detalhe importante: você não precisa salvar o estoque dentro da função cadastrar_produto(). Podemos deixar essa responsabilidade separada no arquivo_csv.py.
+1. Entendendo o problema
+Imagine que seu main.py esteja assim:
+import produtosestoque = []produtos.cadastrar_produto(estoque)
+
+
+
+Quando você executa o programa:
+1. O Python cria uma lista vazia.
+2. A função adiciona o produto à lista.
+3. O produto fica armazenado na memória RAM.
+Quando você fecha o programa, essa informação desaparece.
+
+Quando executa novamente, estoque = [] é executado novamente.
+2. Como resolver isso?
+Vamos utilizar dois arquivos:
+- main.py: controla o programa.
+- arquivo_csv.py: salva e carrega os produtos.
+O fluxo será:
+1. Programa inicia
+
+main.py
+
+2. Carrega o CSV
+
+arquivo_csv.carregar_estoque()
+
+3. Manipula a matriz
+
+Cadastro, remoção, entrada e saída
+
+4. Salva no CSV
+
+arquivo_csv.salvar_estoque()
+
+
+3. Como ficaria no seu main.py?
+Primeiro, você carrega os dados:
+import arquivo_csvimport produtosestoque = arquivo_csv.carregar_estoque("estoque.csv")
+
+
+
+Depois, quando cadastrar um produto:
+produtos.cadastrar_produto(estoque)arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+
+
+
+Perceba que primeiro a função modifica a matriz e depois você salva a matriz atualizada.
+
+É exatamente isso que você estava pensando!
+4. Mas onde salvar?
+No arquivo_csv.py, você terá duas funções:
+- carregar_estoque(): abre o arquivo e transforma os dados em uma matriz.
+- salvar_estoque(): recebe a matriz e grava os dados no CSV.
+Assim, você não precisa se preocupar com a escrita do arquivo dentro do cadastro.
+5. Uma recomendação para o seu projeto
+Eu sugiro salvar o estoque depois de cada operação que modifica os dados:
+Operação	Salvar no CSV?
+Cadastrar produto	Sim
+Remover produto	Sim
+Registrar entrada	Sim
+Registrar saída	Sim
+Listar produtos	Não
+Buscar produto	Não
+
+Dessa forma, se o programa fechar inesperadamente depois de uma operação já concluída, você não perde aquela alteração.
+
+Quero que você guarde uma ideia: a variável estoque é a representação temporária dos dados na memória RAM. O arquivo estoque.csv é onde esses dados ficam armazenados permanentemente.
+
+Seu trabalho é fazer a comunicação entre os dois.
+
+O próximo passo é construirmos juntos a função salvar_estoque() usando csv.writer(), entendendo cada linha em vez de simplesmente copiar o código.	
+
+import produtos
+import arquivo_csv
+estoque = [
+    ["001", "Lápis", "material_escolar", 2.50, 20, 5],
+    ["002", "Caderno", "material_escolar", 2.50, 20, 5],
+]
+produtos.cadastrar_produto(estoque)
+arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+estoque = arquivo_csv.carregar_estoque("estoque.csv")
+
+def selecao_menu(opcao):
+    print("====== PyPaper ======")
+    print("Bem-vindo ao Pypaper!")
+    print("O que você deseja acessar?")
+    print("Digite o número equivalente ao o que você deseja acessar.")
+    print("1 - Cadastrar produtos")
+    print("2 - Listar produtos") 
+    print("3 - Buscar produtos") 
+    print("4 - Registrar entrada")
+    print("5 - Registrar saída")
+    print("6 - Remover produto")
+    print("7 - Relatório de estoque")
+    print("0 - Sair")
+    # Codigo de verificação de autorizado ou cliente
+    # Partes que irão precisar: cadastrar, registrar, remover, relatório
+    opcao = int(input("Digite a seção que você deseja acessar: "))
+    codigo = 7145
+    def verificacao(senha):
+        if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+            acesso = int(input("Digite o código de acesso: "))
+            if acesso == 7145:
+                print("Acesso liberado.")
+            else:
+                print("Acesso negado.")
+        identificador = 0
+print(estoque)
+
+arquivo_csv.py :
+import csv
+def salvar_estoque(estoque, caminho_arquivo):
+    with open(caminho_arquivo, "w", newline="") as arq:
+        escritor = csv.writer(arq)
+        for produto in estoque:
+            escritor.writerow(produto)
+def carregar_estoque(caminho_arquivo):
+    estoque = []
+    with open(caminho_arquivo, "r", newline="") as arq:
+        leitor = csv.reader(arq)
+        for linha in leitor:
+            linha[3] = float(linha[3])
+            linha[4] = int(linha[4])
+            linha[5] = int(linha[5])
+            estoque.append(linha)
+    return estoque
+
+
+Eu quero que o estoque seja atualizado ao iniciar o código, se não ele vai sempre ficar resetando, porém, nao estou conseguindo
+
+Júlio, o problema está na ordem em que você está executando as operações. Você está criando um estoque novo toda vez que inicia o programa, e depois salvando esse estoque novo por cima do arquivo CSV anterior.
+
+Veja esta parte do seu código:
+estoque = [import produtosimport arquivo_csvestoque = [    ["001", "Lápis", "material_escolar", 2.50, 20, 5],    ["002", "Caderno", "material_escolar", 2.50, 20, 5],]produtos.cadastrar_produto(estoque)arquivo_csv.salvar_estoque(estoque, "estoque.csv")estoque = arquivo_csv.carregar_estoque("estoque.csv")def selecao_menu(opcao):    print("====== PyPaper ======")    print("Bem-vindo ao Pypaper!")    print("O que você deseja acessar?")    print("Digite o número equivalente ao o que você deseja acessar.")    print("1 - Cadastrar produtos")    print("2 - Listar produtos")     print("3 - Buscar produtos")     print("4 - Registrar entrada")    print("5 - Registrar saída")    print("6 - Remover produto")    print("7 - Relatório de estoque")    print("0 - Sair")    # Codigo de verificação de autorizado ou cliente    # Partes que irão precisar: cadastrar, registrar, remover, relatório    opcao = int(input("Digite a seção que você deseja acessar: "))    codigo = 7145    def verificacao(senha):        if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:            acesso = int(input("Digite o código de acesso: "))            if acesso == 7145:                print("Acesso liberado.")            else:                print("Acesso negado.")        identificador = 0print(estoque)arquivo_csv.py :import csvdef salvar_estoque(estoque, caminho_arquivo):    with open(caminho_arquivo, "w", newline="") as arq:        escritor = csv.writer(arq)        for produto in estoque:            escritor.writerow(produto)def carregar_estoque(caminho_arquivo):    estoque = []    with open(caminho_arquivo, "r", newline="") as arq:        leitor = csv.reader(arq)        for linha in leitor:            linha[3] = float(linha[3])            linha[4] = int(linha[4])            linha[5] = int(linha[5])            estoque.append(linha)    return estoqueEu quero que o estoque seja atualizado ao iniciar o código, se não ele vai sempre ficar resetando, porém, nao estou conseguindo    ["001", "Lápis", "material_escolar", 2.50, 20, 5],    ["002", "Caderno", "material_escolar", 2.50, 20, 5],]produtos.cadastrar_produto(estoque)arquivo_csv.salvar_estoque(estoque, "estoque.csv")estoque = arquivo_csv.carregar_estoque("estoque.csv")
+
+
+
+O problema está principalmente aqui:
+estoque = [    ["001", "Lápis", "material_escolar", 2.50, 20, 5],    ["002", "Caderno", "material_escolar", 2.50, 20, 5],]
+
+
+
+Toda vez que você executa o programa, essa lista é criada novamente, ignorando os dados que já estavam salvos.
+1. Como resolver
+Você precisa inverter a lógica: primeiro, tentar carregar o estoque existente. Se o arquivo ainda não existir, criar um estoque vazio.
+
+No seu arquivo principal (main.py), substitua aquela parte inicial por:
+import produtosimport arquivo_csvimport osif os.path.exists("estoque.csv"):    estoque = arquivo_csv.carregar_estoque("estoque.csv")else:    estoque = []
+
+
+
+Agora funciona assim:
+O programa inicia
+
+Verifica se estoque.csv existe.
+
+
+SIM
+
+Carrega os produtos existentes no CSV.
+
+
+NÃO
+
+Cria uma lista vazia.
+
+
+
+
+O programa continua
+
+Trabalha com o estoque carregado ou recém-criado.
+
+
+2. E quanto ao seu arquivo arquivo_csv.py?
+Seu código está praticamente correto! Você pode continuar utilizando as funções que criou:
+import csvdef salvar_estoque(estoque, caminho_arquivo):    with open(caminho_arquivo, "w", newline="") as arq:        escritor = csv.writer(arq)        for produto in estoque:            escritor.writerow(produto)def carregar_estoque(caminho_arquivo):    estoque = []    with open(caminho_arquivo, "r", newline="") as arq:        leitor = csv.reader(arq)        for linha in leitor:            linha[3] = float(linha[3])            linha[4] = int(linha[4])            linha[5] = int(linha[5])            estoque.append(linha)    return estoque
+
+
+
+Uma observação importante: o modo "w" não é um problema nesse caso. Ele substitui o conteúdo do CSV, mas como você está salvando a lista completa e atualizada do estoque, isso é exatamente o que queremos.
+3. Como ficará a interação com as funções?
+Imagine que você tenha três operações:
+Operação	O que acontece
+Cadastrar produto	Adiciona à lista e salva o CSV.
+Remover produto	Remove da lista e salva o CSV.
+Registrar entrada/saída	Atualiza a quantidade e salva o CSV.
+
+Por exemplo, depois de cadastrar um produto:
+estoque.append(novo_produto)arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+
+
+
+E depois de remover:
+estoque.remove(produto)arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+
+
+
+O segredo é: o CSV funciona como o armazenamento permanente, enquanto a lista estoque funciona como os dados que seu programa manipula durante a execução.
+
+Minha recomendação é manter essa arquitetura. Ela é simples, organizada e suficiente para o projeto PyPaper.
+
+Uma próxima melhoria interessante seria criar uma função atualizar_estoque() dentro de arquivo_csv.py, para evitar ter que chamar salvar_estoque() manualmente em vários lugares do programa.
+
+
+import produtos
+import arquivo_csv
+import os
+opcao = 0
+if os.path.exists("estoque.csv"):
+    estoque = arquivo_csv.carregar_estoque("estoque.csv")
+else:
+    estoque = []
+def exibir_menu():
+    print("====== PyPaper ======")
+    print("Bem-vindo ao Pypaper!")
+    print("O que você deseja acessar?")
+    print("Digite o número equivalente ao o que você deseja acessar.")
+    print("1 - Cadastrar produtos")
+    print("2 - Listar produtos") 
+    print("3 - Buscar produtos") 
+    print("4 - Registrar entrada")
+    print("5 - Registrar saída")
+    print("6 - Remover produto")
+    print("7 - Relatório de estoque")
+    print("0 - Sair")
+    # Codigo de verificação de autorizado ou cliente
+    # Partes que irão precisar: cadastrar, registrar, remover, relatório
+    opcao = int(input("Digite a seção que você deseja acessar: "))
+    codigo = 7145
+    if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+        senha = int(input("Digite a senha de acesso: "))
+        verificacao(senha)
+def verificacao(senha):
+    if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+        if senha == 7145:
+            print("Acesso liberado.")
+        else:
+            print("Acesso negado.")
+    identificador = 0
+print(estoque)
+
+Pq nao tá aparecendo o print do def verificacao
+
+O problema é simples: **você criou as funções, mas não chamou a função&#x20;**`exibir_menu()`**&#x20;em nenhum momento.**
+
+Em Python, quando você escreve:
+
+```
+def exibir_menu():    ...
+```
+
+Você está apenas definindo o que a função deve fazer. O código dentro dela só será executado quando você chamá-la.
+
+### **1. Como corrigir**
+
+No final do seu código, adicione:
+
+```
+exibir_menu()
+```
+
+### **2. Mas existe outro problema na sua função&#x20;**`verificacao()`
+
+Observe esta parte:
+
+```
+opcao = 0def exibir_menu():    ...    opcao = int(input("Digite a seção que você deseja acessar: "))
+```
+
+Você tem duas variáveis chamadas `opcao`:
+
+- Uma variável global, fora das funções, que vale `0`.
+- Uma variável local, dentro de `exibir_menu()`, que recebe a escolha do usuário.
+
+Quando você chama `verificacao(senha)`, ela consulta a variável global, que continua valendo `0`.
+
+**Como resolver?** Você pode passar a opção como parâmetro para a função.
+
+### **3. Código corrigido**
+
+Veja como ficaria essa parte:
+
+```
+import produtosimport arquivo_csvimport osif os.path.exists("estoque.csv"):    estoque = arquivo_csv.carregar_estoque("estoque.csv")else:    estoque = []def exibir_menu():    print("====== PyPaper ======")    print("Bem-vindo ao Pypaper!")    print("O que você deseja acessar?")    print("Digite o número equivalente ao o que você deseja acessar.")    print("1 - Cadastrar produtos")    print("2 - Listar produtos")    print("3 - Buscar produtos")    print("4 - Registrar entrada")    print("5 - Registrar saída")    print("6 - Remover produto")    print("7 - Relatório de estoque")    print("0 - Sair")    opcao = int(input("Digite a seção que você deseja acessar: "))    if opcao in [1, 4, 5, 6, 7]:        senha = int(input("Digite a senha de acesso: "))        verificacao(senha, opcao)def verificacao(senha, opcao):    if opcao in [1, 4, 5, 6, 7]:        if senha == 7145:            print("Acesso liberado.")        else:            print("Acesso negado.")
+```
+
+### **4. O que você acabou de aprender?**
+
+Dois conceitos importantes de Python:
+
+1. **Escopo de variáveis:** uma variável criada dentro de uma função é local e não altera automaticamente uma variável externa com o mesmo nome.
+2. **Parâmetros:** permitem transmitir informações de uma função para outra.
+
+Uma coisa que quero que você perceba: não precisamos utilizar `global` nesse caso. Passar `opcao` como parâmetro é uma solução mais organizada e segura.
+
+**Minha sugestão:** antes de avançar, tente entender por que `verificacao(senha, opcao)` funciona, enquanto `verificacao(senha)` não funcionava. Esse entendimento vai ser muito importante para estruturar o restante do PyPaper.
+
+eu coloquei opcao = 0 pois estava dando erro no código, e quando eu coloco opcao = 0 no inicio, o codigo roda, e depois o valor é alterado, normal. Meu problema é na parte da senha, que depois, dentro da def exibir_menu(), quando eu chamo a def verificacao(senha), ele parece não estar chamando a função, não está aparecendo os prints que deveriam aparecer no terminal.
+
+Agora entendi melhor o que você está tentando fazer. O problema não é exatamente a chamada da função `verificacao()`, mas sim a forma como você está trabalhando com a variável `opcao`.
+
+Vamos acompanhar a execução do seu código.
+
+### **1. O que acontece atualmente**
+
+Você começa com:
+
+```
+opcao = 0
+```
+
+Depois, dentro de `exibir_menu()`:
+
+```
+opcao = int(input("Digite a seção que você deseja acessar: "))
+```
+
+Aqui acontece algo importante: **essa atribuição cria uma variável local chamada&#x20;**`opcao`, que não altera a variável global.
+
+Quando você chama:
+
+```
+verificacao(senha)
+```
+
+A função `verificacao()` procura a variável `opcao` no escopo global e encontra o valor `0`.
+
+Consequentemente, esta condição:
+
+```
+if opcao == 1 or opcao == 4 or opcao == 5 or opcao == 6 or opcao == 7:
+```
+
+É falsa, porque a variável global continua valendo zero.
+
+### **2. Como comprovar isso?**
+
+Faça um teste adicionando estes prints:
+
+Dentro de `exibir_menu()`:
+
+```
+print("Opção dentro do menu:", opcao)
+```
+
+Dentro de `verificacao()`:
+
+```
+print("Opção dentro da verificação:", opcao)print("Senha recebida:", senha)
+```
+
+Você provavelmente verá algo assim:
+
+```
+Opção dentro do menu: 1
+Opção dentro da verificação: 0
+Senha recebida: 7145
+```
+
+Isso comprova o problema.
+
+### **3. Como resolver sem mudar muito sua estrutura?**
+
+Você tem duas possibilidades:
+
+**Opção A — Passar a variável como parâmetro (recomendada)**
+
+```
+verificacao(senha, opcao)
+```
+
+E alterar a definição:
+
+```
+def verificacao(senha, opcao):
+```
+
+Assim, a função recebe os dois valores necessários.
+
+**Opção B — Utilizar global**
+
+Dentro de `exibir_menu()`, você poderia escrever:
+
+```
+global opcao
+```
+
+Isso faria com que a atribuição modificasse a variável global. Entretanto, não recomendo essa abordagem para o seu projeto, pois passar parâmetros deixa as funções mais independentes.
+
+**Uma observação importante:** você estava certo em desconfiar da variável `opcao`, mas a função `verificacao()` provavelmente estava sendo chamada, sim. O que acontecia era que a condição dentro dela não era satisfeita.
+
+Essa diferença entre uma função não ser executada e uma condição dentro dela não ser executada é muito importante para aprender a depurar códigos Python.
+
+
+import produtos
+import movimentacoes
+import arquivo_csv
+import os
+
+if os.path.exists("estoque.csv"):
+    estoque = arquivo_csv.carregar_estoque("estoque.csv")
+else:
+    estoque = []
+def exibir_menu():
+    print("====== PyPaper ======")
+    print("Bem-vindo ao Pypaper!")
+    print("O que você deseja acessar?")
+    print("Digite o número equivalente ao o que você deseja acessar.")
+    print("1 - Cadastrar produtos")
+    print("2 - Listar produtos") 
+    print("3 - Buscar produtos") 
+    print("4 - Registrar entrada")
+    print("5 - Registrar saída")
+    print("6 - Remover produto")
+    print("7 - Relatório de estoque")
+    print("0 - Sair")
+    # Codigo de verificação de autorizado ou cliente
+    # Partes que irão precisar: cadastrar, registrar, remover, relatório
+    opcao = int(input("Digite a seção que você deseja acessar: "))
+    codigo = 7145
+    if opcao in [1, 4, 5, 6, 7]:
+        senha = int(input("Digite a senha de acesso: "))
+    else:
+        senha = 0000
+    verificacao(senha, opcao)
+def verificacao(senha, opcao):
+        if opcao in [1, 4, 5, 6, 7]:
+            if senha == 7145:
+                print("Acesso liberado.")
+                identificador = 1
+                main(opcao, identificador)
+            else:
+                print("Acesso negado.")
+                exibir_menu()
+        else:
+            identificador = 0
+            main(opcao, identificador)
+def main(opcao, identificador):
+    if identificador == 1:
+        if opcao == 1:
+            produtos.cadastrar_produto(estoque)
+        if opcao == 4:
+            movimentacoes.registrar_entrada(estoque)
+        if opcao == 5:
+            movimentacoes.registrar_saida(estoque)
+        if opcao == 6:
+             produtos.remover_produto(estoque)
+        if opcao == 7:
+            movimentacoes.relatorio_estoque_baixo(estoque)
+    else:
+        if opcao == 2:
+            produtos.listar_produtos(estoque)
+        if opcao == 3:
+            pesquisa = str(input("Qual produto você deseja procurar: "))
+            produtos.buscar_produto(estoque, pesquisa)
+            print(estoque)
+exibir_menu()
+arquivo_csv.salvar_estoque(estoque, "estoque.csv")
+
+Eu quero fazer com que o print(estoque) dentro de if opcao == 3: que está dentro de def main apareça o "i" que está no def buscar_produto dentro do arquivo produtos.py, me ajude.
+
+
+produtos.py:
+#codigo, nome, categoria, preco, quantidade, estoque_minimo
+#0 1 2 3 4 5
+
+# Posicao de cada dado dentro do vetor do produto
+COD = 0
+NOME = 1
+CATEGORIA = 2
+PRECO = 3
+QTD = 4
+MINIMO = 5
+
+categorias=["material_escolar","escritorio","papeis","informatica","canetas"]
+
+#funcoes
+
+def cadastrar_produto(estoque):
+    print("--- CADASTRAR PRODUTO ---")
+
+#em qnt ja tiver no estoque
+    codigo = input("Codigo: ")
+    repetido = True
+    while repetido == True:
+        repetido = False
+        for produto in estoque:
+            if produto[0] == codigo:
+                repetido = True
+        if repetido == True:
+            print("Codigo ja cadastrado!")
+            codigo = input("Codigo: ")
+
+    nome = input("Nome: ")
+
+#repete enquanto nao for uma das categorias da lista
+
+    print("Categorias:", categorias)
+    categoria = input("Categoria: ")
+    while categoria not in categorias:
+        print("Categoria invalida!")
+        categoria = input("Categoria: ")
+
+    preco = float(input("Preco: "))
+    quantidade = int(input("Quantidade inicial: "))
+    minimo = int(input("Estoque minimo: "))
+
+    produto = [codigo, nome, categoria, preco, quantidade, minimo]
+    estoque.append(produto)
+    print("Produto cadastrado!")
+
+#listar produtos
+
+def listar_produtos(estoque):
+
+    print("--- ESTOQUE ---")
+
+    if len(estoque) == 0:
+        print("Nenhum produto cadastrado.")
+    else:
+        print("Codigo | Nome | Categoria | Preco | Qtd | Minimo")
+        for produto in estoque:
+            print(produto[0], "|", produto[1], "|", produto[2], "|", produto[3], "|", produto[4], "|", produto[5])
+
+
+#buscar produtos
+
+def buscar_produto(estoque, termo):
+    # devolve a posicao do produto na lista, ou -1 se nao achar
+    for i in range(len(estoque)):
+        if estoque[i][0] == termo or termo in estoque[i][1]:
+            return i
+    return -1
+
+def remover_produto(estoque):
+    print("--- REMOVER PRODUTO ---")
+    codigo = input("Cadigo do produto: ")
+    posicao = buscar_produto(estoque, codigo)
+
+    if posicao == -1:
+        print("Produto nao encontrado!")
+    else:
+        print("Produto:", estoque[posicao][1])
+        resposta = input("Tem certeza que deseja remover? (s/n): ")
+        if resposta == "s":
+            del estoque[posicao]
+            print("Produto removido!")
+        else:
+            print("Remocao cancelada.")
+
+Entendi o que você quer fazer! Você quer que a função `buscar_produto()` encontre o produto, retorne a posição dele (`i`) e que o `main()` utilize essa posição para mostrar o produto encontrado.
+
+A boa notícia é que **sua função&#x20;**`buscar_produto()`**&#x20;já está fazendo exatamente a parte mais importante: retornar o&#x20;**`i`**.** O que falta é receber esse retorno e utilizá-lo.
+
+## **1. Entendendo o retorno da sua função**
+
+Veja:
+
+```
+def buscar_produto(estoque, termo):    for i in range(len(estoque)):        if estoque[i][0] == termo or termo in estoque[i][1]:            return i    return -1
+```
+
+Imagine que seu estoque seja:
+
+```
+estoque = [    ["001", "Lápis", "material_escolar", 2.50, 20, 5],    ["002", "Caderno", "material_escolar", 15.00, 10, 3],    ["003", "Borracha", "material_escolar", 1.50, 30, 5]]
+```
+
+Se você pesquisar por `"Caderno"`, o `for` encontrará o produto na posição `1`.
+
+Então, o `return i` devolverá o número `1`.
+
+Se não encontrar, devolverá `-1`.
+
+## **2. Como utilizar isso dentro do main()**
+
+Atualmente você tem:
+
+```
+if opcao == 3:    pesquisa = str(input("Qual produto você deseja procurar: "))    produtos.buscar_produto(estoque, pesquisa)    print(estoque)
+```
+
+O problema é que você está chamando a função, mas não está armazenando o valor que ela retorna.
+
+Faça assim:
+
+```
+if opcao == 3:    pesquisa = input("Qual produto você deseja procurar: ")    posicao = produtos.buscar_produto(estoque, pesquisa)    if posicao == -1:        print("Produto não encontrado!")    else:        print("Produto encontrado:")        print(estoque[posicao])
+```
+
+Observe esta linha:
+
+```
+posicao = produtos.buscar_produto(estoque, pesquisa)
+```
+
+É aqui que você recebe o `i` retornado pela outra função.
+
+E depois:
+
+```
+print(estoque[posicao])
+```
+
+Você acessa diretamente o produto encontrado.
+
+## **3. Uma possibilidade ainda melhor**
+
+Como você já possui os índices definidos no seu `produtos.py`:
+
+```
+COD = 0NOME = 1CATEGORIA = 2PRECO = 3QTD = 4MINIMO = 5
+```
+
+Pode utilizar essas constantes para apresentar os dados de maneira organizada:
+
+```
+if opcao == 3:    pesquisa = input("Qual produto você deseja procurar: ")    posicao = produtos.buscar_produto(estoque, pesquisa)    if posicao == -1:        print("Produto não encontrado!")    else:        encontrado = estoque[posicao]        print("--- PRODUTO ENCONTRADO ---")        print("Código:", encontrado[produtos.COD])        print("Nome:", encontrado[produtos.NOME])        print("Categoria:", encontrado[produtos.CATEGORIA])        print("Preço:", encontrado[produtos.PRECO])        print("Quantidade:", encontrado[produtos.QTD])        print("Estoque mínimo:", encontrado[produtos.MINIMO])
+```
+
+## **4. Quero destacar um conceito importante**
+
+Você está trabalhando com três coisas diferentes:
+
+| Elemento   | Função                                          |
+| ---------- | ----------------------------------------------- |
+| `i`        | Posição encontrada pelo laço `for`.             |
+| `return i` | Devolve essa posição para quem chamou a função. |
+| `posicao`  | Recebe o valor devolvido pela função.           |
+
+Isso é muito importante para o PyPaper, porque você pode reutilizar a mesma função `buscar_produto()` em várias operações.
+
+Inclusive, você já faz isso em `remover_produto()`:
+
+```
+posicao = buscar_produto(estoque, codigo)
+```
+
+Ou seja, não precisa criar outra lógica de busca para remover produtos.
+
+**Uma pergunta para testar seu entendimento:** por que você acha que utilizamos `return i` em vez de simplesmente colocar `print(i)` dentro da função `buscar_produto()`? Essa diferença é fundamental para entender como as funções vão se comunicar no seu projeto.
+
+
+O arquivo csv "estoque.csv" está sendo criado fora da pasta do projeto, o que eu faço?
+
+
+Isso acontece porque você está utilizando um caminho relativo:
+
+```
+"estoque.csv"
+```
+
+O Python cria o arquivo no **diretório de trabalho atual (Working Directory)**, que nem sempre é a pasta onde está seu arquivo `main.py`.
+
+### **1. Minha recomendação: utilizar o caminho do próprio projeto**
+
+No seu arquivo principal, faça esta alteração:
+
+```
+import osPASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))CAMINHO_CSV = os.path.join(PASTA_PROJETO, "estoque.csv")
+```
+
+Agora substitua os dois lugares onde você utiliza `"estoque.csv"`.
+
+**Carregar:**
+
+```
+if os.path.exists(CAMINHO_CSV):    estoque = arquivo_csv.carregar_estoque(CAMINHO_CSV)else:    estoque = []
+```
+
+**Salvar:**
+
+```
+arquivo_csv.salvar_estoque(estoque, CAMINHO_CSV)
+```
+
+### **2. O que cada função faz?**
+
+- `os.path.abspath(__file__)`: encontra o caminho absoluto do arquivo Python atual.
+- `os.path.dirname()`: pega o diretório onde esse arquivo está.
+- `os.path.join()`: combina o diretório com o nome do CSV.
+
+Por exemplo, se seu projeto estiver assim:
+
+**PyPaper/**
+
+main.py
+
+produtos.py
+
+arquivo_csv.py
+
+movimentacoes.py
+
+**estoque.csv**
+
+Criado aqui
+
+### **3. Por que recomendo isso?**
+
+Porque, mesmo que você execute o programa pelo terminal, VS Code ou outro diretório, o CSV continuará sendo salvo na pasta do projeto.
+
+É uma prática muito útil para projetos Python que trabalham com arquivos externos.
+
+**Não precisa alterar nada no&#x20;**`arquivo_csv.py`**.** Suas funções já recebem o caminho do arquivo como parâmetro.
+
+tem outra forma de fazer sem ser com o os?
+
+Sim! Você pode utilizar o módulo `pathlib`, que é uma alternativa moderna ao `os`, ou até mesmo utilizar caminhos relativos diretamente.
+
+Mas vou te mostrar uma opção que considero interessante para o PyPaper.
+
+### **1. Utilizando pathlib (recomendado)**
+
+No início do seu `main.py`, coloque:
+
+```
+from pathlib import PathPASTA_PROJETO = Path(__file__).parentCAMINHO_CSV = PASTA_PROJETO / "estoque.csv"
+```
+
+Depois, faça:
+
+```
+if CAMINHO_CSV.exists():    estoque = arquivo_csv.carregar_estoque(CAMINHO_CSV)else:    estoque = []
+```
+
+E para salvar:
+
+```
+arquivo_csv.salvar_estoque(estoque, CAMINHO_CSV)
+```
+
+### **2. Utilizando apenas um caminho relativo**
+
+Você também poderia fazer:
+
+```
+"pasta_do_projeto/estoque.csv"
+```
+
+Mas essa alternativa depende do diretório de onde você executa o programa.
+
+### **Comparação**
+
+| Método           | Vantagem                           |
+| ---------------- | ---------------------------------- |
+| `os.path`        | Muito utilizado e compatível.      |
+| `pathlib`        | Sintaxe mais simples e intuitiva.  |
+| Caminho relativo | Mais simples, mas menos confiável. |
+
+**Minha sugestão:** utilize `pathlib`.
+
+E uma coisa interessante: você não precisa converter `CAMINHO_CSV` para string. O `open()` do Python aceita objetos `Path` normalmente, então suas funções de `arquivo_csv.py` continuam funcionando sem alterações.
+
+

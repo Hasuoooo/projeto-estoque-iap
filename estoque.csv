@@ -4,3 +4,47 @@
 003,Marca texto,escritorio,2.5,0,5
 004,Cola branca,material_escolar,2.5,20,5
 006,Cartolina,papeis,1.0,50,10
+007,Caneta Azul,canetas,1.5,50,10
+008,Caneta Preta,canetas,1.5,40,10
+009,Caneta Vermelha,canetas,1.5,35,10
+010,Caneta Gel,canetas,4.5,15,5
+011,Caneta Marca Texto,canetas,3.5,20,5
+012,Lapis de Escrever,material_escolar,1.0,60,15
+013,Borracha Branca,material_escolar,1.5,40,10
+014,Apontador Simples,material_escolar,2.0,25,5
+015,Regua 30cm,material_escolar,3.0,30,5
+016,Tesoura Escolar,material_escolar,8.5,12,5
+017,Cola Branca 90g,material_escolar,5.0,18,5
+018,Estojo Simples,material_escolar,12.0,10,3
+019,Mochila Escolar,material_escolar,85.0,8,3
+020,Lapiseira 0.7mm,material_escolar,6.5,15,5
+021,Grafite 0.7mm,material_escolar,3.5,20,5
+022,Caderno 10 Materias,material_escolar,25.0,12,5
+023,Agenda,material_escolar,18.0,10,3
+024,Pasta com Elastico,escritorio,4.0,25,5
+025,Grampeador,escritorio,18.0,8,3
+026,Grampo para Grampeador,escritorio,5.0,20,5
+027,Clips Metalico,escritorio,3.0,30,10
+028,Fita Adesiva,escritorio,4.5,20,5
+029,Calculadora,escritorio,22.0,10,3
+030,Organizador de Mesa,escritorio,15.0,7,3
+031,Prancheta,escritorio,12.0,10,3
+032,Papel A4 500 Folhas,papeis,28.0,15,5
+033,Papel Colorido,papeis,12.0,10,3
+034,Papel Cartolina,papeis,2.5,30,10
+035,Papel Crepom,papeis,2.0,25,5
+036,Papel Fotografico,papeis,18.0,8,3
+037,Papel Laminado,papeis,3.5,15,5
+038,Papel Seda,papeis,1.5,20,5
+039,Papel Kraft,papeis,4.0,12,3
+040,Mouse USB,informatica,25.0,10,3
+041,Teclado USB,informatica,55.0,8,3
+042,Pen Drive 32GB,informatica,35.0,12,3
+043,Cabo USB,informatica,12.0,15,5
+044,Carregador USB,informatica,30.0,8,3
+045,Fone de Ouvido,informatica,25.0,10,3
+046,Mouse Pad,informatica,15.0,12,3
+047,Adaptador USB,informatica,10.0,10,3
+048,Caneta Esferografica,canetas,2.0,45,10
+049,Caneta Ponta Fina,canetas,3.0,18,5
+050,Caneta Pincel,canetas,5.5,12,3
