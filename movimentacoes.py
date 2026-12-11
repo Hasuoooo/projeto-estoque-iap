@@ -2,6 +2,7 @@ from produtos import COD, NOME, PRECO, QTD, MINIMO
 
 categorias=["material_escolar","escritorio","papeis","informatica","canetas"]
 
+
 def registrar_entrada(estoque):
     print("--- ENTRADA DE MERCADORIA ---")
     codigo = input("Codigo: ")
@@ -17,6 +18,8 @@ def registrar_entrada(estoque):
             return
 
     print("Produto nao encontrado!")
+
+
 
 def registrar_saida(estoque):
     print("--- SAIDA DE MERCADORIA ---")
@@ -37,6 +40,8 @@ def registrar_saida(estoque):
 
     print("Produto nao encontrado!")
 
+
+    
 def relatorio_estoque_baixo(estoque):
     print("--- RELATORIO DE ESTOQUE ---")
     total_itens = 0
