@@ -1,0 +1,35 @@
+DIÁRIO DE IA
+
+07/12/2026 – Entendimento das funções do sistema
+
+Pergunta: Como funcionam as principais partes do meu código?
+
+Aprendi:
+A IA explicou o objetivo de cada uma:
+- registrar_entrada: procura o produto pelo código informado e acrescenta ao estoque a quantidade recebida.
+- registrar_saida: localiza o produto e diminui a quantidade disponível, verificando antes se há unidades suficientes.
+- relatorio_estoque_baixo: identifica os produtos cuja quantidade em estoque está igual ou abaixo do mínimo definido.
+
+
+Pergunta: Como faço para o programa verificar se a quantidade digitada é válida?
+
+Aprendi:
+Usando isdecimal() para verificar se o texto digitado contém apenas algarismos, 
+e de int() para transformar esse texto em um número inteiro. Assim, o programa 
+consegue rejeitar entradas inválidas ou quantidades iguais a zero antes de alterar o estoque.
+
+
+08/12/2026 – Perguntas relacionadas ao funcionamento e cálculos do relatorio
+
+Pergunta: Como fazer com que o código evite que a quantidade em estoque fique negativa?
+
+Aprendi:
+Antes de registrar uma saída, o programa compara a quantidade solicitada com a quantidade disponível.
+Se não houver unidades suficientes, a operação é interrompida e o estoque não é alterado.
+
+
+Pergunta: Qual a melhor forma pra mostrar o relatorio de estoque baixo?
+
+Aprendi:
+Usando :.2f que é uma formatação que apresenta um número com duas casas decimais, 
+sendo útil para mostrar preços e valores em formato monetário.
