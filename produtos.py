@@ -19,6 +19,7 @@ def cadastrar_produto(estoque):
 #em qnt ja tiver no estoque
     codigo = input("Codigo: ")
     repetido = True
+
     while repetido == True:
         repetido = False
         for produto in estoque:
@@ -65,7 +66,7 @@ def listar_produtos(estoque):
 
 
 def buscar_produto(estoque, termo):
-    # devolve a posicao do produto na lista, ou -1 se nao achar
+    # devolve a posicao do produto na lista ou -1 se nao achar
     for i in range(len(estoque)):
         if estoque[i][0] == termo or termo in estoque[i][1]:
             return i
@@ -76,7 +77,7 @@ def buscar_produto(estoque, termo):
 
 def remover_produto(estoque):
     print("--- REMOVER PRODUTO ---")
-    codigo = input("Cadigo do produto: ")
+    codigo = input("Codigo do produto: ")
     posicao = buscar_produto(estoque, codigo)
 
     if posicao == -1:
