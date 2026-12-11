@@ -77,7 +77,7 @@ def buscar_produto(estoque, termo):
 
 def remover_produto(estoque):
     print("--- REMOVER PRODUTO ---")
-    codigo = input("Codigo do produto: ")
+    codigo = input("Código do produto: ")
     posicao = buscar_produto(estoque, codigo)
 
     if posicao == -1:
